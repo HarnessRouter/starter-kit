@@ -36,6 +36,10 @@
     {
       "name": "harness-bot",
       "include": true
+    },
+    {
+      "name": "lovestory",
+      "include": true
     }
   ]
 }

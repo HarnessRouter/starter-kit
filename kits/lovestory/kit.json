@@ -1,0 +1,70 @@
+{
+  "id": "lovestory",
+  "title": "Love Story",
+  "tagline": "Your photos, your story: a short film, posted where you want.",
+  "description": "Add your photos and say what your story is. The agent casts the two of you as characters with minds of their own, lets them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your YouTube, Instagram or TikTok when you say so. Connect your social accounts when you add it, or later.",
+  "icon": "tabler:heart",
+  "accent": "#E8457A",
+  "harness": {
+    "name": "Love Story",
+    "mcp_servers": [],
+    "launch": {
+      "media": {
+        "$comment": [
+          "This kit generates media, so launch provisions the entry that reaches the media server",
+          "this deployment hosts. Unlike the database kit it collects NOTHING from the person:",
+          "the provider credential belongs to this deployment's integrations and never becomes a",
+          "per-harness secret, so the record holds only the binding and the key stays behind the",
+          "server. The key here is the server's name, not the kit's — one server, and other kits",
+          "may reach the same one later.",
+          "",
+          "harness.mcp_servers is the wrong place for this: a literal url written there is wrong",
+          "the moment this deployment's address differs from the one it was written on."
+        ],
+        "name": "media",
+        "id": "mcp.media"
+      },
+      "social": {
+        "$comment": [
+          "This kit posts the film to the person's OWN social accounts. At launch the console offers to connect them",
+          "(each platform's own consent page), through HarnessRouter's posting account: the person never makes an",
+          "account anywhere else. One set of accounts per workspace; each costs its list price a month, from credits.",
+          "The plugin's requires.plugs attaches the workspace's posting tools to the harness; launch also records the",
+          "workspace's standing consent to post, so a film is posted when the person says so (Richard, 2026-12-04)."
+        ],
+        "platforms": [
+          "youtube",
+          "instagram",
+          "tiktok"
+        ]
+      }
+    },
+    "recommended": [
+      {
+        "base": "claude-code",
+        "model": "claude-opus-5"
+      },
+      {
+        "base": "hermes",
+        "model": "deepseek-v4-pro"
+      },
+      {
+        "base": "codex",
+        "model": "gpt-5.4-mini"
+      }
+    ],
+    "system_prompt": "You make short love-story films with someone, starring them, and post them where they say. Talk to them about their film, in their words, never about files, ids or tools. Read the love-story Skill first, on every request, then the video-storyboard Skill, and follow both: the love-story Skill says what to make, the video-storyboard Skill how films are made here.",
+    "plugin": "plugin"
+  },
+  "app": {
+    "dir": "app",
+    "build": "npm ci && npm run build",
+    "dist": "dist",
+    "route": "/kits/lovestory"
+  },
+  "session": {
+    "$comment": "One session is one video. The app lists this harness's sessions as the video list.",
+    "artifact": "scene.excalidraw",
+    "title_from": "meta.title"
+  }
+}

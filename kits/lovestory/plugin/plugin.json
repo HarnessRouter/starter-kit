@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "harnessrouter-lovestory",
+  "version": "1.0.0",
+  "description": "Your photos, your story: a short film, posted where you want.",
+  "author": {
+    "name": "HarnessRouter",
+    "url": "https://harnessrouter.ai"
+  },
+  "homepage": "https://github.com/HarnessRouter/starter-kit/tree/main/kits/lovestory",
+  "repository": "https://github.com/HarnessRouter/starter-kit",
+  "license": "LicenseRef-HarnessRouter-Starter-Kit-1.0.0",
+  "keywords": [
+    "harnessrouter",
+    "starter-kit",
+    "video",
+    "love-story",
+    "social",
+    "media"
+  ],
+  "requires": {
+    "plugs": [
+      "zernio"
+    ]
+  }
+}
