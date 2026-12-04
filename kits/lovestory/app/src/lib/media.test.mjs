@@ -66,6 +66,6 @@ test('a clip with nothing rendered yet still gets a link, pointing at this video
   const { embedLink } = await import('./media.js');
   assert.equal(
     embedLink(ADDR, { mediaId: '' }, 'https://console.example'),
-    'https://console.example/kits/video/#/v/sess_1',
+    'https://console.example/kits/lovestory/#/v/sess_1',
   );
 });
