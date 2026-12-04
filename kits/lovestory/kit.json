@@ -29,8 +29,8 @@
           "This kit posts the film to the person's OWN social accounts. At launch the console offers to connect them",
           "(each platform's own consent page), through HarnessRouter's posting account: the person never makes an",
           "account anywhere else. One set of accounts per workspace; each costs its list price a month, from credits.",
-          "The plugin's requires.plugs attaches the workspace's posting tools to the harness; launch also records the",
-          "workspace's standing consent to post, so a film is posted when the person says so (Richard, 2026-12-04)."
+          "The plugin's requires.plugs attaches the workspace's posting tools to the harness.",
+          "Only this kit's own agent posts without asking again, when the person says so (Richard, 2026-12-04); TikTok gets a draft in the creator's inbox."
         ],
         "platforms": [
           "youtube",
@@ -42,7 +42,7 @@
     "recommended": [
       {
         "base": "claude-code",
-        "model": "claude-opus-5"
+        "model": "claude-sonnet-5.5"
       },
       {
         "base": "hermes",
