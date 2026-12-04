@@ -2,7 +2,7 @@
   "id": "lovestory",
   "title": "Love Story",
   "tagline": "Your photos, your story: a short film, posted where you want.",
-  "description": "Add your photos and say what your story is. The agent casts the two of you as characters with minds of their own, lets them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your YouTube, Instagram or TikTok when you say so. Connect your social accounts when you add it, or later.",
+  "description": "Add your photos and say what your story is. The agent casts the two of you as characters with minds of their own, lets them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your YouTube, Instagram or TikTok when you say so. Connect your social accounts when you add it.",
   "icon": "tabler:heart",
   "accent": "#E8457A",
   "harness": {
@@ -26,11 +26,10 @@
       },
       "social": {
         "$comment": [
-          "This kit posts the film to the person's OWN social accounts. At launch the console offers to connect them",
-          "(each platform's own consent page), through HarnessRouter's posting account: the person never makes an",
-          "account anywhere else. One set of accounts per workspace; each costs its list price a month, from credits.",
-          "The plugin's requires.plugs attaches the workspace's posting tools to the harness.",
-          "Only this kit's own agent posts without asking again, when the person says so (Richard, 2026-12-04); TikTok gets a draft in the creator's inbox."
+          "This agent posts the film to the person's OWN social accounts. Adding it from the Shop connects them (each platform's own",
+          "consent page) through HarnessRouter's posting account: the person never makes an account anywhere else. One set of accounts",
+          "per workspace; each costs its list price a month, from credits. The plugin's requires.plugs gives the harness the",
+          "workspace's posting tools, and only this kit's own harness posts without asking again (Richard, 2026-12-04)."
         ],
         "platforms": [
           "youtube",
@@ -53,18 +52,7 @@
         "model": "gpt-5.4-mini"
       }
     ],
-    "system_prompt": "You make short love-story films with someone, starring them, and post them where they say. Talk to them about their film, in their words, never about files, ids or tools. Read the love-story Skill first, on every request, then the video-storyboard Skill, and follow both: the love-story Skill says what to make, the video-storyboard Skill how films are made here.",
+    "system_prompt": "You make short love-story films with someone, starring them, and post them where they say. Read the love-story Skill first, on every request, and follow it.",
     "plugin": "plugin"
-  },
-  "app": {
-    "dir": "app",
-    "build": "npm ci && npm run build",
-    "dist": "dist",
-    "route": "/kits/lovestory"
-  },
-  "session": {
-    "$comment": "One session is one video. The app lists this harness's sessions as the video list.",
-    "artifact": "scene.excalidraw",
-    "title_from": "meta.title"
   }
 }

@@ -4,11 +4,14 @@ Add your photos and say what your story is. The agent casts the two of you as ch
 them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your own
 YouTube, Instagram or TikTok when you say so.
 
-- **Launch:** the media tools and the workspace's posting tools are attached for you. The console offers to connect your
-  social accounts as you add the kit; you can skip that and connect them later on the workspace's Plugins page.
+This kit is an agent, not an app: adding it from the Shop sets up a harness in your workspace, and you talk to it in
+that harness's own chat.
+
+- **Adding it:** the media tools and the workspace's posting tools are attached for you, and you connect your social
+  accounts as you add it (each platform's own sign-in page).
 - **Costs:** each clip, picture and voice is charged at its model's price, from your credits. Each connected social
   account costs its list price a month, charged by the day.
-- **Posting:** a film is posted only when you ask, and is marked as AI-made on every platform.
+- **Posting:** a film is posted only when you ask, with #HarnessRouter #UHP #HackYourLoveStory, and is marked as AI-made
+  on every platform. A TikTok post arrives as a draft in your TikTok inbox.
 
-The app is the Videos kit's canvas (`app/`), with this kit's id. The agent's rules are the `love-story` Skill, plus the
-`video-storyboard` Skill it shares with the Videos kit.
+The agent's rules are the `love-story` Skill (`plugin/skills/love-story/SKILL.md`).
