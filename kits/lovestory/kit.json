@@ -9,21 +9,6 @@
     "name": "Love Story",
     "mcp_servers": [],
     "launch": {
-      "media": {
-        "$comment": [
-          "This kit generates media, so launch provisions the entry that reaches the media server",
-          "this deployment hosts. Unlike the database kit it collects NOTHING from the person:",
-          "the provider credential belongs to this deployment's integrations and never becomes a",
-          "per-harness secret, so the record holds only the binding and the key stays behind the",
-          "server. The key here is the server's name, not the kit's — one server, and other kits",
-          "may reach the same one later.",
-          "",
-          "harness.mcp_servers is the wrong place for this: a literal url written there is wrong",
-          "the moment this deployment's address differs from the one it was written on."
-        ],
-        "name": "media",
-        "id": "mcp.media"
-      },
       "social": {
         "$comment": [
           "This agent posts the film to the person's OWN social accounts. Adding it from the Shop connects them (each platform's own",
@@ -53,6 +38,21 @@
       }
     ],
     "system_prompt": "You make short love-story films with someone, starring them, and post them where they say. Read the love-story Skill first, on every request, and follow it.",
-    "plugin": "plugin"
+    "plugin": "plugin",
+    "environment": {
+      "$comment": [
+        "The environment every task of this agent runs in. Adding the kit forks it into the workspace: a copy of",
+        "the files in environment/ with these packages, built once and named by the harness (UHP Kits §3), so",
+        "ffmpeg is on PATH in every task."
+      ],
+      "name": "Love Story",
+      "description": "ffmpeg, for cutting the film from its clips, music and voices.",
+      "packages": {
+        "apt": [
+          "ffmpeg"
+        ]
+      },
+      "files": "environment"
+    }
   }
 }
