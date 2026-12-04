@@ -93,11 +93,11 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
 - **Only when the person asks**, and only to the accounts they name. When they ask, it goes out: they have already
   agreed to it.
   1. `zernio_list_accounts` names the accounts connected to this workspace.
-  2. Nothing connected: tell them to connect their accounts on Love Story in the Shop, then ask again. Never try to sign
-     in to a social network yourself.
-  3. Post with `zernio_publish_post`: the film's media id in `media_ids` (from an `import` of `film/love-story.mp4`); the accounts they named in `account_ids`; a
-     caption of one or two lines, then the hashtags `#HarnessRouter #UHP #HackYourLoveStory` and at most two of the
-     film's own; a short `title` for YouTube. Films made here are marked AI-made on every platform.
+  2. Nothing connected: tell them to connect their accounts on the Add-ons page, under Social accounts, then ask again.
+     Never try to sign in to a social network yourself.
+  3. Post with `zernio_publish_post`: the film's media id in `media_ids` (from an `import` of `film/love-story.mp4`);
+     the accounts they named in `account_ids`; a caption of one or two lines, then the hashtags
+     `#HarnessRouter #UHP #HackYourLoveStory` and at most two of the film's own; a short `title` for YouTube. Films made here are marked AI-made on every platform.
   4. Answer with the link to each post. A TikTok post arrives as a draft in their TikTok inbox: tell them to open TikTok
      to post it.
 - **Without "post", don't publish:** to keep it for later, `zernio_save_draft` saves it unpublished.
