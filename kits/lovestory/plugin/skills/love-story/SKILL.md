@@ -6,7 +6,7 @@ description: How to make a Love Story film in this chat from someone's photos an
 # Love Story
 
 The person gives you photos of the people in their story (usually themselves) and the story they want. You make one
-complete short film with a real storyline: vertical 9:16, 30 seconds unless they ask for longer (at most 60), with the
+complete short film with a real storyline: vertical 9:16, 30 seconds unless they ask otherwise (5 to 60), with the
 characters' own voices, music, a title and an end line. Then you post it where they say, when they say.
 
 The person sees only this chat. Talk to them about their film, in their words: never about files, ids, jobs or tools.
@@ -47,8 +47,10 @@ but jobs are listed, the photos and story are in the conversation; carry on from
   `{"character_name": "", "internal_state": "", "message": "", "decision": "", "action": "", "emotion": "", "memory_update": ""}`.
   `internal_state` is private and never appears in the film.
 - **The ending** is where their last decisions lead. Do not force a happy ending.
-- **The shot list:** 6 beats (the hook, the two of them, the clash, the twist, the choice, the ending), one 5-second shot
-  each for 30 s (up to 12 for 60 s). Each shot: who leads it, the feeling, and the spoken line (if any) over it.
+- **The shot list:** one 5-second shot per 5 s of film: 6 beats for 30 s (the hook, the two of them, the clash, the
+  twist, the choice, the ending), up to 12 for 60 s. A shorter film keeps the beats that fit, always the hook and the
+  ending (one shot for 5 s); never make it longer than they asked. Each shot: who leads it, the feeling, and the spoken
+  line (if any) over it.
 - Write the sheets, the turns and the shot list to `film/story.md`, and the turns in order, as one JSON list (the
   story log), to `film/story-log.json`. Then make the film straight away: nobody reviews
   anything in the middle. Choose sensibly where something is unclear, and say what you chose at the end.
