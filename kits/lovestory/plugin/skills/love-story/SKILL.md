@@ -92,7 +92,13 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    - every clip scaled and padded to 1080x1920 at 30 fps, then joined in story order;
    - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot;
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
-     3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those;
+     3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those. Place text by
+     its measured box, never by guessed sizes: wrap to lines at most 960 px wide (`draw.textlength`), then for each
+     line `l, t, r, b = draw.textbbox((0, 0), line, font=font)` and draw it at `x = (1080 - (r - l)) / 2 - l`;
+     stack the lines with a gap of a third of the font size, and start the block at `y = 260` for the title or at
+     `y = (1920 - block_height) / 2` for the end line (each line drawn at `y - t`). Give the words one soft shadow
+     (the same text in black at 50% alpha, offset 3 px, blurred with `GaussianBlur(4)`) under the white. Look at one
+     frame of each before the cut;
    - in ONE ffmpeg run, encoded with `-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k
      -movflags +faststart` (the default preset takes minutes here for no visible gain at this size), written to
      `film/love-story.mp4`. Run it in the foreground and wait for it; then check with `ffprobe` that it plays and is
