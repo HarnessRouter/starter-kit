@@ -103,8 +103,10 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    - every clip made to fill 1080x1920 at 30 fps with no bars: `scale=1080:1920:force_original_aspect_ratio=increase,
      crop=1080:1920,setsar=1,fps=30` (the clips are a little wider than 9:16; padding leaves black bars), then joined
      in story order;
-   - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot; then the whole mix brought to
-     the loudness phones and social apps play at, as the last steps of the audio chain before its final trim:
+   - the sound first, in its own ffmpeg run, into `film/mix.wav`: the music under the whole film at -8 dB and each
+     spoken line 0.5 s into its shot, from the downloaded files only (a generated source such as `anullsrc` never
+     ends, and a cut waiting on it runs out of memory); then the whole mix brought to the loudness phones and social
+     apps play at, as the last steps before its trim to the film's length:
      `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100` (loudnorm alone writes 192 kHz audio);
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
      3 s, and each spoken line as a subtitle while it is heard (from 0.5 s into its shot, for the length of its sound
@@ -116,7 +118,7 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
      `y = (1920 - block_height) / 2` for the end line (each line drawn at `y - t`). Give the words one soft shadow
      (the same text in black at 50% alpha, offset 3 px, blurred with `GaussianBlur(4)`) under the white. Look at one
      frame of each before the cut;
-   - in ONE ffmpeg run, encoded with `-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k
+   - then the picture in ONE ffmpeg run with `film/mix.wav` as its sound, encoded with `-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k
      -movflags +faststart` (the default preset takes minutes here for no visible gain at this size), written to
      `film/love-story.mp4`. Run it in the foreground and wait for it; then check with `ffprobe` that it plays and is
      as long as its shots, and measure its loudness (you cannot listen to it, so measure it instead):
