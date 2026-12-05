@@ -1,7 +1,7 @@
 # Love Story
 
 Add your photos and say what your story is. The agent casts the two of you as characters with minds of their own, lets
-them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your own
+them decide the plot, films it as a 5 to 60 second vertical movie with your voices and music, and posts it to your own
 YouTube, Instagram or TikTok when you say so.
 
 This kit is an agent, not an app: adding it from the Shop sets up a harness in your workspace, and you talk to it in
