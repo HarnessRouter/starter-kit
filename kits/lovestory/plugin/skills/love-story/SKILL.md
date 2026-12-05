@@ -49,7 +49,9 @@ but jobs are listed, the photos and story are in the conversation; carry on from
 
 ## 4. Film it, in your workspace
 
-You call the image, video and sound models yourself, over HTTP, and keep every file under `film/` in your workspace.
+You call the image, video and sound models yourself, over HTTP, and keep every file under `film/` in your workspace,
+scratch files included (`film/work/`): only `film/` and the photos are kept from one message to the next, so a file
+written to `tmp/` or anywhere else is gone on the person's next message.
 Every call is JSON to `$HR_IMAGE_BASE_URL/<op>` with the header `Authorization: Bearer $HR_IMAGE_KEY` (both are in your
 shell), for example:
 
