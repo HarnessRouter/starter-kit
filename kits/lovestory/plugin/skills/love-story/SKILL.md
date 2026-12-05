@@ -93,7 +93,10 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot;
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
      3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those;
-   - written to `film/love-story.mp4`. Check with `ffprobe` that it plays and is as long as its shots.
+   - in ONE ffmpeg run, encoded with `-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k
+     -movflags +faststart` (the default preset takes minutes here for no visible gain at this size), written to
+     `film/love-story.mp4`. Run it in the foreground and wait for it; then check with `ffprobe` that it plays and is
+     as long as its shots.
 7. **Hand it over.** Answer with the film (`film/love-story.mp4`, which the person can open beside this chat), the
    storyline in a few lines, the choices you made, and what it cost (the `usd` of every finished job).
 
