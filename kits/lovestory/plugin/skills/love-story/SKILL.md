@@ -81,6 +81,11 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    short motion prompt, and no aspect or size (the clip keeps the still's vertical shape). Use
    "minimax/minimax-h3-max"; if it refuses before starting because of who is in the still, use "kling-v3" for that
    shot. Never send a still with a person to Seedance. Start every shot before waiting on any.
+
+   Start jobs **one call after another**, each as soon as the one before has answered (a start answers in a second or
+   two with its job id), never several at the same instant: calls in flight together share one spending limit, and
+   the one over it is turned away ("Another generation issued in the same turn has already bought…"). That refusal
+   cost nothing and the others are still running: send that one call again on its own.
 3. **Sound.** A `music` job for the film's length, scored to its mood. 2 to 4 of the characters' own lines as `speech`
    jobs: one voice per character (from `capabilities`), the same every time, each line under 4 seconds.
 4. **Wait.** Ask `jobs` about every job at once with `"wait_seconds": 45`: the call answers the moment they have all
