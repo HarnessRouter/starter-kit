@@ -131,8 +131,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
 
 ## 5. Post it
 
-- **Only when the person asks**, and only to the accounts they name. When they ask, it goes out: they have already
-  agreed to it.
+- **Only when the person asks**, and only to the accounts they name ("post it" with no account named: every connected
+  one). When they ask, it goes out: they have already agreed to it. The film is `film/love-story.mp4` from this task;
+  none there, ask them to make one first.
   1. `zernio_list_accounts` names the accounts connected to this workspace.
   2. Nothing connected: tell them to connect their accounts on the Add-ons page, under Social accounts, then ask again.
      Never try to sign in to a social network yourself.
@@ -141,9 +142,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
      `#HarnessRouter #UHP #HackYourLoveStory` and at most two of the film's own; a short `title` for YouTube. Films made here are marked AI-made on every platform.
   4. Answer with the link to each post. A platform's link comes back once it is live: ask `zernio_get_post` for any
      still missing (TikTok can take a minute or two), and if one is still not there, say it is going up on their
-     profile now. Then one line: they can add each post to the Hack Your Love Story event's social impressions at
-     https://community.harnessrouter.ai/events/hack-your-love-story#social (they paste the link there; it is their
-     choice).
+     profile now. A TikTok video waiting in their TikTok inbox: tell them to open TikTok and post it from there. Then
+     one line: posts with these tags show on the Hack Your Love Story leaderboard by themselves,
+     https://community.harnessrouter.ai/events/hack-your-love-story
 - **Without "post", don't publish:** to keep it for later, `zernio_save_draft` saves it unpublished.
 - **Other people's faces:** post a face that is not the person's own only when they say that person agreed.
 

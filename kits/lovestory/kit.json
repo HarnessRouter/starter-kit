@@ -3,6 +3,7 @@
   "title": "Love Story",
   "tagline": "Your photos, your story: a short film, posted where you want.",
   "description": "Add your photos and say what your story is. The agent casts the two of you as characters with minds of their own, lets them decide the plot, films it as a 30 to 60 second vertical movie with your voices and music, and posts it to your YouTube, Instagram or TikTok when you say so. Connect your social accounts when you add it.",
+  "for_assistants": "Makes a short vertical love-story film (30 to 60 seconds, with voices, music and subtitles) from the person's photos and story, and posts it to the person's own connected YouTube, TikTok and Instagram accounts when they ask.",
   "icon": "tabler:heart",
   "accent": "#E8457A",
   "harness": {
