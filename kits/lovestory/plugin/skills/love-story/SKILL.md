@@ -97,7 +97,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    - every clip made to fill 1080x1920 at 30 fps with no bars: `scale=1080:1920:force_original_aspect_ratio=increase,
      crop=1080:1920,setsar=1,fps=30` (the clips are a little wider than 9:16; padding leaves black bars), then joined
      in story order;
-   - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot;
+   - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot; then the whole mix brought to
+     the loudness phones and social apps play at, as the last steps of the audio chain before its final trim:
+     `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100` (loudnorm alone writes 192 kHz audio);
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
      3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those. Place text by
      its measured box, never by guessed sizes: wrap to lines at most 960 px wide (`draw.textlength`), then for each
@@ -109,7 +111,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    - in ONE ffmpeg run, encoded with `-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k
      -movflags +faststart` (the default preset takes minutes here for no visible gain at this size), written to
      `film/love-story.mp4`. Run it in the foreground and wait for it; then check with `ffprobe` that it plays and is
-     as long as its shots.
+     as long as its shots, and measure its loudness (you cannot listen to it, so measure it instead):
+     `ffmpeg -i film/love-story.mp4 -af ebur128 -vn -f null - 2>&1 | grep -A3 'Summary:' | grep 'I:'` should
+     read about -14 LUFS.
 7. **Hand it over.** Answer with the film (`film/love-story.mp4`, which the person can open beside this chat), the
    storyline in a few lines, the choices you made, and what it cost (the `usd` of every finished job).
 
