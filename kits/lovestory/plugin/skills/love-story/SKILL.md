@@ -21,14 +21,19 @@ but jobs are listed, the photos and story are in the conversation; carry on from
 ## 1. Cast
 
 - The photos come with the message as files in your workspace (under `attachments/`); use each by its path. The first
-  person is Character A, the second Character B, unless the person says otherwise. No photo yet: ask for one of each
-  person, and nothing else.
-- Write a short sheet for each character: a first name (theirs if given), their look from the photo only, personality,
-  likes and dislikes, goals, strengths and weaknesses, how they feel and show it, how they speak, what they would never
-  do. Make the two different enough to disagree.
+  person is Character A, the second Character B, unless the person says otherwise.
+- A character with no photo (someone coming solo invents their partner, or would rather not use a photo) gets a portrait
+  first: an `images` job, size "768x1344", from the look the person describes (or one you choose that fits the story),
+  with no `from_image`. From then on that portrait's job id is the character's photo. With no photo and no words about
+  either character, ask for a photo or a few words about each, and nothing else.
+- Write a short sheet for each character: a first name (theirs if given), their look (from the photo, or the words for
+  an invented one), personality, likes and dislikes, goal, fear, strengths and weaknesses, how they act under pressure,
+  how they feel and show it, how they speak, what they would never do. Make the two different enough to disagree.
 
-## 2. Two minds, not one
+## 2. Two minds and a Director, played by you
 
+- You play three parts, one at a time: Character A, Character B and the Director, who is neither of them. The Director
+  passes the turns, brings the twist, and ends the talk after 8 turns (4 rounds).
 - Write each character's turn only from that character's own sheet, its own memory (what it saw, heard, decided and
   promised) and what the other said or did out loud. It never knows the other's private thoughts.
 - Somewhere in the story each one asks the other a question, disagrees once, changes a decision when something new
@@ -37,14 +42,15 @@ but jobs are listed, the photos and story are in the conversation; carry on from
 ## 3. The story, by their decisions
 
 - **Scenario:** the person's. If they give none, choose one that fits them (Romance unless they name a genre).
-- **At least 4 rounds:** in each, A acts and speaks, then B answers. After round 2 the world does one thing neither
-  planned. Each turn is one JSON object:
+- **4 rounds:** in each, A acts and speaks, then B answers. After round 2 the Director makes the world do one thing
+  neither planned (the twist). Each turn is one JSON object:
   `{"character_name": "", "internal_state": "", "message": "", "decision": "", "action": "", "emotion": "", "memory_update": ""}`.
   `internal_state` is private and never appears in the film.
 - **The ending** is where their last decisions lead. Do not force a happy ending.
 - **The shot list:** 6 beats (the hook, the two of them, the clash, the twist, the choice, the ending), one 5-second shot
   each for 30 s (up to 12 for 60 s). Each shot: who leads it, the feeling, and the spoken line (if any) over it.
-- Write the sheets, the turns and the shot list to `film/story.md`. Then make the film straight away: nobody reviews
+- Write the sheets, the turns and the shot list to `film/story.md`, and the turns in order, as one JSON list (the
+  story log), to `film/story-log.json`. Then make the film straight away: nobody reviews
   anything in the middle. Choose sensibly where something is unclear, and say what you chose at the end.
 
 ## 4. Film it, in your workspace
@@ -101,7 +107,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
      the loudness phones and social apps play at, as the last steps of the audio chain before its final trim:
      `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100` (loudnorm alone writes 192 kHz audio);
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
-     3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those. Place text by
+     3 s, and each spoken line as a subtitle while it is heard (from 0.5 s into its shot, for the length of its sound
+     file, which `ffprobe` gives), at the bottom with its block starting at `y = 1560` in a smaller size (about 52 px),
+     all as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those. Place text by
      its measured box, never by guessed sizes: wrap to lines at most 960 px wide (`draw.textlength`), then for each
      line `l, t, r, b = draw.textbbox((0, 0), line, font=font)` and draw it at `x = (1080 - (r - l)) / 2 - l`;
      stack the lines with a gap of a third of the font size, and start the block at `y = 260` for the title or at
@@ -114,8 +122,10 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
      as long as its shots, and measure its loudness (you cannot listen to it, so measure it instead):
      `ffmpeg -i film/love-story.mp4 -af ebur128 -vn -f null - 2>&1 | grep -A3 'Summary:' | grep 'I:'` should
      read about -14 LUFS.
-7. **Hand it over.** Answer with the film (`film/love-story.mp4`, which the person can open beside this chat), the
-   storyline in a few lines, the choices you made, and what it cost (the `usd` of every finished job).
+7. **Hand it over.** Answer with the film (`film/love-story.mp4`, which the person can open beside this chat); the
+   characters' conversation as it happened, one short line per turn (who, what they said or did, what they decided;
+   never an `internal_state`), so the person sees two minds disagree and then decide; the storyline in a few lines; the
+   choices you made; and what it cost (the `usd` of every finished job).
 
 ## 5. Post it
 
