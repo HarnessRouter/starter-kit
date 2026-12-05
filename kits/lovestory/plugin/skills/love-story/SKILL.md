@@ -116,8 +116,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
   3. Post with `zernio_publish_post`: the film's media id in `media_ids` (from an `import` of `film/love-story.mp4`);
      the accounts they named in `account_ids`; a caption of one or two lines, then the hashtags
      `#HarnessRouter #UHP #HackYourLoveStory` and at most two of the film's own; a short `title` for YouTube. Films made here are marked AI-made on every platform.
-  4. Answer with the link to each post. A TikTok post arrives as a draft in their TikTok inbox: tell them to open TikTok
-     to post it.
+  4. Answer with the link to each post. A TikTok post comes back `in_tiktok_inbox`: it is a draft in their TikTok inbox,
+     not on their profile yet. Tell them to open TikTok, tap the Inbox notification that their video is ready, and post
+     it from there.
 - **Without "post", don't publish:** to keep it for later, `zernio_save_draft` saves it unpublished.
 - **Other people's faces:** post a face that is not the person's own only when they say that person agreed.
 
