@@ -58,7 +58,7 @@ curl -s "$HR_IMAGE_BASE_URL/videos" -H "Authorization: Bearer $HR_IMAGE_KEY" -H 
 | `videos` | starts one clip | `prompt`, `seconds`, `from_image`, `model` |
 | `speech` | starts one spoken line | `text`, `voice` |
 | `music` | starts the score | `prompt`, `seconds` |
-| `jobs` | where your jobs are; a finished one names its `media_id` and `usd` | `job_ids` |
+| `jobs` | where your jobs are; a finished one names its `media_id` and `usd`; a started clip names `expect_seconds` | `job_ids`, `wait_seconds` (up to 45) |
 | `import` | a file of your workspace as media (a photo to start from, the finished film to post) | `path` |
 
 `from_image` takes a job id, a media id, or a file of your workspace such as `attachments/photo.jpg`. A refusal comes
@@ -74,10 +74,10 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    shot. Never send a still with a person to Seedance. Start every shot before waiting on any.
 3. **Sound.** A `music` job for the film's length, scored to its mood. 2 to 4 of the characters' own lines as `speech`
    jobs: one voice per character (from `capabilities`), the same every time, each line under 4 seconds.
-4. **Wait.** Every 60 seconds (start a timer in the background: a foreground `sleep` is refused), ask `jobs` about every
-   job, until each has finished or failed. A clip that fails after starting gets one more try on the same model. A job
-   whose note says its file is being fetched again is paid for: wait for it, never start it again. Stop every timer
-   before you answer.
+4. **Wait.** Ask `jobs` about every job at once with `"wait_seconds": 45`: the call answers the moment they have all
+   ended, or after 45 seconds. Ask again straight away while any is still running; never sleep or start a timer in
+   between. A clip that fails after starting gets one more try on the same model. A job whose note says its file is
+   being fetched again is paid for: wait for it, never start it again.
 5. **Download** every finished clip and sound into `film/` (`shot-1.mp4` ..., `music.mp3`, `line-1.mp3` ...).
 6. **Cut** with `ffmpeg` (installed in this agent's environment):
    - every clip scaled and padded to 1080x1920 at 30 fps, then joined in story order;
