@@ -139,7 +139,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
      `#HarnessRouter #UHP #HackYourLoveStory` and at most two of the film's own; a short `title` for YouTube. Films made here are marked AI-made on every platform.
   4. Answer with the link to each post. A platform's link comes back once it is live: ask `zernio_get_post` for any
      still missing (TikTok can take a minute or two), and if one is still not there, say it is going up on their
-     profile now.
+     profile now. Then one line: they can add each post to the Hack Your Love Story event's social impressions at
+     https://community.harnessrouter.ai/events/hack-your-love-story#social (they paste the link there; it is their
+     choice).
 - **Without "post", don't publish:** to keep it for later, `zernio_save_draft` saves it unpublished.
 - **Other people's faces:** post a face that is not the person's own only when they say that person agreed.
 
