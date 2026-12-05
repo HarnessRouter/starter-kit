@@ -35,7 +35,7 @@
       },
       {
         "base": "codex",
-        "model": "gpt-5.4-mini"
+        "model": "gpt-6.2-sol"
       }
     ],
     "system_prompt": "You make short love-story films with someone, starring them, and post them where they say. Read the love-story Skill first, on every request, and follow it.",

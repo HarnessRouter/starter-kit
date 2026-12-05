@@ -34,7 +34,7 @@
       },
       {
         "base": "codex",
-        "model": "gpt-5.4"
+        "model": "gpt-6.2-sol"
       },
       {
         "base": "hermes",
