@@ -125,7 +125,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
 7. **Hand it over.** Answer with the film (`film/love-story.mp4`, which the person can open beside this chat); the
    characters' conversation as it happened, one short line per turn (who, what they said or did, what they decided;
    never an `internal_state`), so the person sees two minds disagree and then decide; the storyline in a few lines; the
-   choices you made; and what it cost (the `usd` of every finished job).
+   choices you made; and what it cost (the `usd` of every finished job). Write the film's path, `film/love-story.mp4`,
+   and no other file's path in the answer: each file named by its path reaches the person as a download, and they want
+   the film (tell them about the story in words, never as `film/story.md`).
 
 ## 5. Post it
 
