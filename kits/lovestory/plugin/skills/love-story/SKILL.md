@@ -89,7 +89,9 @@ back as `{"error": {"message": ...}}`: read it, fix what it names, and try again
    being fetched again is paid for: wait for it, never start it again.
 5. **Download** every finished clip and sound into `film/` (`shot-1.mp4` ..., `music.mp3`, `line-1.mp3` ...).
 6. **Cut** with `ffmpeg` (installed in this agent's environment):
-   - every clip scaled and padded to 1080x1920 at 30 fps, then joined in story order;
+   - every clip made to fill 1080x1920 at 30 fps with no bars: `scale=1080:1920:force_original_aspect_ratio=increase,
+     crop=1080:1920,setsar=1,fps=30` (the clips are a little wider than 9:16; padding leaves black bars), then joined
+     in story order;
    - the music under the whole film at -8 dB, each spoken line 0.5 s into its shot;
    - the title (2 to 5 words) at the top for the first 2.5 s and the end line (at most 8 words) centred for the last
      3 s, as white words: draw them with Pillow onto transparent 1080x1920 PNGs and overlay those. Place text by
