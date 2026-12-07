@@ -40,6 +40,10 @@
     {
       "name": "harness-bot",
       "include": true
+    },
+    {
+      "name": "memory-demo",
+      "include": true
     }
   ]
 }

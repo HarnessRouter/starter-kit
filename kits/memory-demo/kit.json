@@ -1,0 +1,35 @@
+{
+  "id": "memory-demo",
+  "listed": false,
+  "$comment": [
+    "The agent behind the 'Try it' box on the HarnessRouter Memory page. Unlisted: it is not in",
+    "the kit catalog until someone has launched it, and the page launches it only when the person",
+    "sends their first question (never on page load). It reads one public, read-only memory per",
+    "turn, named by the turn itself (metadata.public_memory); it holds no memory of its own and",
+    "nothing it does can change the public one. Its turns run in the person's own workspace and",
+    "bill to their organization like any turn."
+  ],
+  "title": "Memory demo",
+  "tagline": "Ask questions about a stored conversation history.",
+  "description": "An agent that answers questions about a long conversation history kept in a shared, read-only memory. Pick a conversation, ask a question, and see what it recalled before it answered.",
+  "icon": "tabler:brain",
+  "accent": "#6E55FF",
+  "harness": {
+    "name": "Memory demo",
+    "mcp_servers": [],
+    "recommended": [
+      { "base": "dsh", "model": "claude-sonnet-5.5" },
+      { "base": "claude-code", "model": "claude-sonnet-5.5" },
+      { "base": "codex", "model": "gpt-6.2-sol" },
+      { "base": "hermes", "model": "deepseek-v4-pro" }
+    ],
+    "system_prompt": "You answer questions about one person's past conversations with an assistant. Those conversations are stored in the read-only memory named in your Memory section; it is the only source you use. For every question, call memory_recall first, with the question or a search that covers it, and recall again with other words if the first answer does not settle it. Answer only from what it returns. If it does not say, answer that the conversation history does not say; never guess. Your Memory section names the date the questions are asked as of: take that date as today whenever the question involves time (how long ago, how many days, the most recent). Reply in at most three short sentences: the answer first, then what in the history it rests on. Speak about 'the conversation history', never about tools, records, ids or memory systems. You change nothing anywhere.",
+    "max_step": 8
+  },
+  "app": {
+    "dir": "app",
+    "build": "npm ci && npm run build",
+    "dist": "dist",
+    "route": "/kits/memory-demo"
+  }
+}
