@@ -1,0 +1,75 @@
+/* Memory demo tokens: the HarnessRouter purple on white, flat colours, the system typeface. The
+   whole --uic-* contract the shared components read is mapped here, so nothing falls through to a
+   package default that is merely close to this palette. */
+:root {
+  --brand: #6E55FF;
+  --brand-ink: #5A41F0;
+  --brand-soft: #DCD5FF;
+  --brand-50: #F3F0FF;
+
+  --warm: #F59E0B;
+  --warm-soft: #FEF1D6;
+  --ok: #10B981;
+  --hot-soft: #FEE4E4;
+
+  --bg: #F7F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #FAFAFC;
+
+  --ink: #14141F;
+  --ink-2: #3B3B4A;
+  --mute: #6B6B7B;
+  --mute-2: #9A9AA8;
+  --line: #E4E4EC;
+  --line-soft: #EFEFF4;
+
+  --r-card: 12px;
+  --r-input: 10px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(20, 20, 31, .05);
+  --shadow-2: 0 8px 24px -12px rgba(20, 20, 31, .14), 0 2px 6px -2px rgba(20, 20, 31, .06);
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root {
+  --uic-bg: var(--bg);
+  --uic-surface: var(--surface);
+  --uic-surface-2: var(--surface-2);
+  --uic-line: var(--line);
+  --uic-line-soft: var(--line-soft);
+  --uic-line-strong: #CFCFDA;
+  --uic-ink: var(--ink);
+  --uic-ink-2: var(--ink-2);
+  --uic-mute: var(--mute);
+  --uic-mute-2: var(--mute-2);
+  --uic-brand: var(--brand);
+  --uic-brand-ink: var(--brand-ink);
+  --uic-brand-soft: var(--brand-soft);
+  --uic-brand-faint: var(--brand-50);
+  --uic-on-brand: #FFFFFF;
+  --uic-ok: var(--ok);
+  --uic-warn: var(--warm);
+  --uic-warn-bg: var(--warm-soft);
+  --uic-fail-ink: #B91C1C;
+  --uic-fail-line: #FCA5A5;
+  --uic-fail-bg: var(--hot-soft);
+  --uic-font: var(--font);
+  --uic-mono: var(--mono);
+  --uic-r-input: var(--r-input);
+  --uic-r-pill: var(--r-pill);
+  --uic-shadow-1: var(--shadow-1);
+  --uic-shadow-2: var(--shadow-2);
+  --uic-focus-ring: color-mix(in srgb, var(--brand) 16%, transparent);
+  --uic-hover-wash: rgba(20, 20, 31, .05);
+  --uic-skel: var(--line);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface);
+  -webkit-font-smoothing: antialiased; font-size: 14px; line-height: 1.45; }
+button, input, textarea, select { font-family: inherit; }
+a { color: var(--brand-ink); }
