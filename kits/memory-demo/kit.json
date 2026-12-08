@@ -18,8 +18,8 @@
     "name": "Memory demo",
     "mcp_servers": [],
     "recommended": [
-      { "base": "dsh", "model": "claude-sonnet-5.5" },
       { "base": "claude-code", "model": "claude-sonnet-5.5" },
+      { "base": "dsh", "model": "claude-sonnet-5.5" },
       { "base": "codex", "model": "gpt-6.2-sol" },
       { "base": "hermes", "model": "deepseek-v4-pro" }
     ],
