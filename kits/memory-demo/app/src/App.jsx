@@ -242,7 +242,7 @@ export default function App() {
     ) : (
       <div className="uic-chat-empty md-empty">
         <div className="uic-chat-empty-t">Ask about this conversation history</div>
-        <div>The agent searches it before it answers, and shows you what it found.</div>
+        <div>The agent searches it before it answers. Open its steps to see what it searched for.</div>
         {entry?.question ? (
           <button type="button" className="md-suggest" onClick={suggest} disabled={noCredit}>
             <span className="md-suggest-k">Try</span>
