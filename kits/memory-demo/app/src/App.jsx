@@ -1,47 +1,27 @@
-// Try HarnessRouter Memory: ask an agent about one stored conversation history.
+// Try HarnessRouter Memory: a plain chat box with sample questions about the benchmark's conversations.
 //
 // The page is framed by the HarnessRouter Memory landing page, and also opens on its own at
-// /kits/memory-demo. What it does, in order:
-//   1. Who is here (the console's session). Signed out: one button, Sign in, opened in a new tab
-//      (sign-in never runs inside a frame); the page reads again when the person comes back.
-//   2. The conversations offered, and whether their organization can start a turn. Without
-//      credit: one button, Add credit, opened in a new tab the same way.
+// /kits/memory-demo. It looks the same signed in or out: sample questions over a composer, with
+// the conversation picked in the composer's own row. What it does:
+//   1. Signed out (the console's session): the samples come from samples.js. A click on a sample,
+//      or Send, keeps the question in the box and opens a small Sign in card; Sign in opens in a
+//      new tab (sign-in never runs inside a frame). Back on the page (focus or visibility), it reads
+//      again, and the question is still in the box, one click from Send. Nothing is ever sent for them.
+//   2. Signed in: the live list of conversations, and whether their organization can start a
+//      turn. Without credit: one button, Add credit, opened in a new tab the same way.
 //   3. A question. Nothing is made before the person presses Send: the first Send copies this
 //      kit's agent into their own workspace (idempotent), then streams the turn, naming the
-//      picked conversation's memory for that turn alone. The suggested question only fills the
-//      box; sending it takes the person's own click.
+//      picked conversation's memory for that turn alone. A sample only fills the box.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
-  Button, ChatMessages, ChatMessagesSkeleton, Composer, IcSearch, IcSend, Select,
+  Button, ChatMessages, ChatMessagesSkeleton, Composer, IcSearch, IcSend,
   withReasoning, withResult, withStep, withText,
 } from 'reifyui';
 import { ask, ensureAgent, isCreditRefusal, readShowcase, Refused, whoIsHere } from './lib/api.js';
 import { memoryTool, recalled, recallQuery } from './lib/recall.js';
-
-const KIND = {
-  'single-session-user': 'a detail they shared',
-  'single-session-assistant': 'something the assistant said',
-  'single-session-preference': 'their preferences',
-  'multi-session': 'across many sessions',
-  'knowledge-update': 'a fact that changed',
-  'temporal-reasoning': 'dates and time',
-};
-
-function kindLabel(kind) {
-  const k = String(kind || '').replace(/_abs$/, '');
-  return KIND[k] || '';
-}
-
-/** "2023/11/10" as "Nov 10, 2023"; anything else as written. */
-function dayLabel(d) {
-  const m = /^(\d{4})\/(\d{2})\/(\d{2})/.exec(String(d || ''));
-  if (!m) return String(d || '');
-  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-  return Number.isNaN(t.getTime()) ? String(d)
-    : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
+import { MAX_SAMPLES, resolvePick, SAMPLES } from './lib/samples.js';
 
 const md = (t) => <ReactMarkdown remarkPlugins={[remarkGfm]}>{t}</ReactMarkdown>;
 
@@ -104,17 +84,46 @@ function OutLink({ href, children }) {
   );
 }
 
+/** The small card that asks a signed-out person to sign in, over the composer. The question
+ *  stays in the box; Sign in opens in a new tab. */
+function SignInCard({ onClose }) {
+  const linkRef = useRef(null);
+  useEffect(() => {
+    linkRef.current?.focus();
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [onClose]);
+  return (
+    <div className="md-signin" role="dialog" aria-modal="false" aria-labelledby="md-signin-t">
+      <div className="md-signin-main">
+        <div className="md-signin-t" id="md-signin-t">Sign in to ask</div>
+        <div className="md-signin-x">Your question stays here. Questions use your credit.</div>
+      </div>
+      <div className="md-signin-a">
+        <Button variant="ghost" onClick={onClose}>Not now</Button>
+        <a ref={linkRef} className="uic-btn is-primary is-md md-out" href="/login" target="_blank"
+          rel="noopener noreferrer">Sign in</a>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [who, setWho] = useState({ state: 'loading' });
   const [show, setShow] = useState({ state: 'idle', entries: [], standing: 'unknown', error: '' });
-  const [pick, setPick] = useState('');
+  const [pick, setPick] = useState('');                 // signed in: the conversation's memory id
+  const [pickTitle, setPickTitle] = useState(SAMPLES[0]?.title || '');   // signed out: its title
   const [threads, setThreads] = useState({});          // memory id -> { sessionId, messages }
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  const [askSignIn, setAskSignIn] = useState(false);
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
   const busyRef = useRef(false);
   busyRef.current = busy;
+  const wantRef = useRef({ draft: '', title: '' });
+  wantRef.current = { draft, title: pickTitle };
 
   const readAll = useCallback(async () => {
     const w = await whoIsHere();
@@ -124,7 +133,8 @@ export default function App() {
     try {
       const { entries, standing } = await readShowcase();
       setShow({ state: 'ready', entries, standing, error: '' });
-      setPick((p) => (p && entries.some((e) => e.id === p) ? p : entries[0]?.id || ''));
+      // Keep the conversation already picked; else the one the question in the box belongs to.
+      setPick((p) => (p && entries.some((e) => e.id === p) ? p : resolvePick(entries, wantRef.current)));
     } catch (e) {
       if (e instanceof Refused && (e.status === 401 || e.status === 403)) {
         setWho({ state: 'out' });
@@ -147,9 +157,11 @@ export default function App() {
     };
   }, [readAll]);
 
-  const entry = show.entries.find((e) => e.id === pick) || null;
-  const thread = threads[pick] || { sessionId: '', messages: [] };
-  const noCredit = show.standing === 'add_credit';
+  const signedIn = who.state === 'in';
+  useEffect(() => { if (signedIn) setAskSignIn(false); }, [signedIn]);
+
+  const thread = (signedIn && threads[pick]) || { sessionId: '', messages: [] };
+  const noCredit = signedIn && show.standing === 'add_credit';
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -173,8 +185,10 @@ export default function App() {
 
   const send = useCallback(async () => {
     const text = draft.trim();
+    if (!text) return;
+    if (!signedIn) { setAskSignIn(true); return; }
     const mid = pick;
-    if (!text || !mid || busy || noCredit) return;
+    if (!mid || busy || noCredit) return;
     setDraft('');
     setBusy(true);
     update(mid, (t) => ({ ...t, messages: [...t.messages, { role: 'user', text },
@@ -208,69 +222,93 @@ export default function App() {
     } finally {
       setBusy(false);
     }
-  }, [draft, pick, busy, noCredit, threads, update, lastAsst]);
+  }, [draft, signedIn, pick, busy, noCredit, threads, update, lastAsst]);
 
-  const suggest = () => {
-    if (!entry?.question) return;
-    setDraft(entry.question);
+  // What the box offers: the live list signed in, the samples signed out. A sample only fills the box.
+  const list = signedIn
+    ? show.entries.map((e) => ({ key: e.id, title: e.title, question: e.question }))
+    : SAMPLES.map((e) => ({ key: e.title, title: e.title, question: e.question }));
+  const picked = signedIn ? pick : pickTitle;
+  const choose = (key) => {
+    if (signedIn) setPick(key); else setPickTitle(key);
+  };
+  const useSample = (s) => {
+    choose(s.key);
+    setDraft(s.question || '');
+    if (!signedIn) { setAskSignIn(true); return; }
     window.requestAnimationFrame(() => inputRef.current?.focus());
   };
+  const closeSignIn = useCallback(() => {
+    setAskSignIn(false);
+    window.requestAnimationFrame(() => inputRef.current?.focus());
+  }, []);
 
+  const chat = who.state === 'out' || (signedIn && show.state === 'ready' && show.entries.length > 0);
   let body;
-  let foot = null;
-  if (who.state === 'loading' || (who.state === 'in' && (show.state === 'idle' || show.state === 'loading'))) {
+  let start = false;
+  if (who.state === 'loading' || (signedIn && (show.state === 'idle' || show.state === 'loading'))) {
     body = <ChatMessagesSkeleton />;
-  } else if (who.state === 'out') {
-    body = (
-      <Gate title="Sign in to ask" action={<OutLink href="/login">Sign in</OutLink>}>
-        Ask an agent about one of the benchmark’s conversations: a fact that changed, dates and time,
-        or a detail someone shared. Each question runs on your own copy of the agent and uses your
-        credit. New here? You can create an account on the sign-in page.
-      </Gate>
-    );
   } else if (who.state === 'unknown') {
     body = (
       <Gate title="We couldn’t check whether you’re signed in" action={<Button variant="default" onClick={readAll}>Try again</Button>} />
     );
-  } else if (show.state === 'error') {
+  } else if (signedIn && show.state === 'error') {
     body = <Gate title="The conversations could not be loaded" action={<Button variant="default" onClick={readAll}>Try again</Button>}>{show.error}</Gate>;
-  } else if (!show.entries.length) {
+  } else if (signedIn && !show.entries.length) {
     body = <Gate title="No conversations are offered right now">Please check back soon.</Gate>;
-  } else {
-    body = thread.messages.length ? (
+  } else if (thread.messages.length) {
+    body = (
       <ChatMessages messages={thread.messages} renderMarkdown={md} renderStep={renderStep}
         toolLabels={{ workingLabel: 'Searching the conversation history…' }} />
-    ) : (
-      <div className="uic-chat-empty md-empty">
-        <div className="uic-chat-empty-t">Ask about this conversation history</div>
-        <div>The agent searches it before it answers. Open its steps to see what it searched for.</div>
-        {entry?.question ? (
-          <button type="button" className="md-suggest" onClick={suggest} disabled={noCredit}>
-            <span className="md-suggest-k">Try</span>
-            <span className="md-suggest-q">{entry.question}</span>
-          </button>
-        ) : null}
+    );
+  } else {
+    start = true;
+    body = (
+      <div className="md-start">
+        <div className="md-start-k" id="md-samples">Try a sample question</div>
+        <div className="md-samples" role="group" aria-labelledby="md-samples">
+          {list.filter((s) => s.question).slice(0, MAX_SAMPLES).map((s) => (
+            <button key={s.key} type="button" className="md-suggest" onClick={() => useSample(s)}
+              disabled={busy || noCredit} aria-pressed={draft.trim() === String(s.question).trim()}>
+              <span className="md-suggest-k">{s.title}</span>
+              <span className="md-suggest-q">{s.question}</span>
+            </button>
+          ))}
+        </div>
       </div>
     );
-    foot = noCredit ? (
+  }
+
+  let foot = null;
+  if (chat && noCredit) {
+    foot = (
       <div className="md-bar" role="status">
         <span className="md-bar-x">Add credit to ask questions.</span>
         <OutLink href="/billing">Add credit</OutLink>
       </div>
-    ) : (
-      <>
+    );
+  } else if (chat) {
+    foot = (
+      <div className="md-foot">
+        {askSignIn && !signedIn ? <SignInCard onClose={closeSignIn} /> : null}
         <Composer
           value={draft}
           onChange={setDraft}
           onSend={send}
           disabled={false}
           sendDisabled={busy || !draft.trim()}
-          placeholder="Ask about this conversation history"
+          placeholder="Ask a question about this conversation"
           inputAriaLabel="Your question"
           inputRef={inputRef}
           rows={2}
           autoGrow={false}
           classNames={{ root: 'uic-chat-cmp', input: 'uic-chat-cmp-input', row: 'uic-chat-cmp-row' }}
+          accessoriesLeft={(
+            <select className="md-conv" aria-label="Conversation" value={picked} disabled={busy}
+              onChange={(e) => choose(e.target.value)}>
+              {list.map((s) => <option key={s.key} value={s.key}>{s.title}</option>)}
+            </select>
+          )}
           renderSend={() => (
             <button type="button" className="uic-chat-send" onClick={send}
               disabled={busy || !draft.trim()} aria-label="Send question">
@@ -278,30 +316,13 @@ export default function App() {
             </button>
           )}
         />
-        <p className="md-note">Runs on your own copy of this agent and uses your credit.</p>
-      </>
+      </div>
     );
   }
 
-  const ready = who.state === 'in' && show.state === 'ready' && show.entries.length > 0;
   return (
-    <main className="md-app">
-      <header className="md-h"><h1 className="md-title">Try HarnessRouter Memory</h1></header>
-      {ready ? (
-        <div className="md-pick">
-          <Select
-            label="Conversation"
-            value={pick}
-            disabled={busy}
-            onChange={(e) => { setPick(e.target.value); setDraft(''); }}
-            options={show.entries.map((e) => ({
-              value: e.id,
-              label: kindLabel(e.kind) ? `${e.title} · ${kindLabel(e.kind)}` : e.title,
-            }))}
-            hint={entry?.question_date ? `Asked as of ${dayLabel(entry.question_date)}. Read only.` : 'Read only.'}
-          />
-        </div>
-      ) : null}
+    <main className={start ? 'md-app is-start' : 'md-app'}>
+      <h1 className="md-vh">Try HarnessRouter Memory</h1>
       <div className="md-body uic-chat-body" ref={bodyRef} role="log" aria-live="polite">{body}</div>
       {foot}
     </main>

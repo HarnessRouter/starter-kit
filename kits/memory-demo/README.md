@@ -2,9 +2,14 @@
 
 The agent behind **Try it** on the HarnessRouter Memory page.
 
-Pick a stored conversation history, ask a question about it, and the agent answers from that
-history alone. Before it answers it searches the history, and the page shows what it searched for
-and what it found.
+A plain chat box with sample questions about the benchmark's conversations. Ask a question about
+one of them, and the agent answers from that conversation history alone; before it answers it
+searches the history, and the agent's steps show what it searched for.
+
+- **Signed out, it looks the same.** The sample questions come from `app/src/lib/samples.js`
+  (the same text as the live list). A sample, or Send, keeps the question in the box and opens a
+  small Sign in card; sign-in opens in a new tab, and back on the page the question is still in the
+  box, one click from Send. Nothing is ever sent for the person.
 
 - **Read only.** The conversation histories live in a shared memory that any signed-in
   HarnessRouter user can read and nobody can change through this kit. The agent holds no memory
