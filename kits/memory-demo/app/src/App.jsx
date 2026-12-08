@@ -223,8 +223,9 @@ export default function App() {
   } else if (who.state === 'out') {
     body = (
       <Gate title="Sign in to ask" action={<OutLink href="/login">Sign in</OutLink>}>
-        Pick a stored conversation history and ask the agent about it. Questions run on your own
-        copy of the agent and use your credit. New here? You can create an account on the sign-in page.
+        Ask an agent about one of the benchmark’s conversations: a fact that changed, dates and time,
+        or a detail someone shared. Each question runs on your own copy of the agent and uses your
+        credit. New here? You can create an account on the sign-in page.
       </Gate>
     );
   } else if (who.state === 'unknown') {
